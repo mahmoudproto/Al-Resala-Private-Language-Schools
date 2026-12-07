@@ -144,6 +144,27 @@ h2{color:var(--mt)}
 :root[data-theme=dark] .ok{background:#13242d}
 :root[data-theme=dark] footer img{background:#fff;border-radius:50%}
 .map{margin-top:18px;border-radius:20px;overflow:hidden;border:1px solid var(--line);height:clamp(260px,32vw,380px)}.map iframe{width:100%;height:100%;border:0;display:block}
+.rvwrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;margin-top:24px;align-items:start}
+.rvsum{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center}
+.rvbig{font-size:64px;font-weight:900;line-height:1;color:var(--mt)}
+.stars{position:relative;display:inline-block;direction:ltr;font-size:22px;letter-spacing:3px;color:var(--line);margin:6px 0}
+.stars::before{content:"★★★★★"}
+.stars i{position:absolute;inset:0;width:var(--f);overflow:hidden;color:#f4b400;white-space:nowrap}
+.stars i::before{content:"★★★★★"}
+.rvsrc{color:var(--soft);font-size:14px}.rvsrc b{color:var(--A)}
+.bars{display:grid;gap:6px;margin-top:14px;direction:ltr}
+.bars div{display:grid;grid-template-columns:14px 1fr 22px;gap:8px;align-items:center;font-size:13px;color:var(--soft)}
+.bars b{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bars i{display:block;height:100%;background:#f4b400;border-radius:8px}
+.rvcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.rv::before{content:"\201D";position:absolute;inset-inline-end:18px;top:4px;font-size:64px;line-height:1;color:var(--A);opacity:.25;font-family:Georgia,serif}
+.rv q{font-size:clamp(19px,1.8vw,23px);font-weight:700;quotes:none;line-height:1.5}
+.rv .who{display:flex;align-items:center;gap:10px;margin-top:auto}
+.rv .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:none}
+.rv .who b{display:block;font-size:15px}.rv .who small{color:var(--soft);font-size:13px}
+.rv .st{color:#f4b400;letter-spacing:2px;font-size:15px}
+@media(max-width:900px){.rvwrap{grid-template-columns:1fr}}
+@media(max-width:600px){.rvcards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -197,9 +218,25 @@ h2{color:var(--mt)}
   <ul class="vision" id="visionL"></ul>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="in quote">
-  <div class="big">84%</div>
-  <div><blockquote data-k="q"></blockquote><cite data-k="qc"></cite></div>
+<section class="band" id="reviews" style="padding-top:0"><div class="in">
+  <h2 data-k="rvT"></h2><p class="lead" data-k="rvP"></p>
+  <div class="rvwrap">
+    <div class="rvsum">
+      <div class="rvbig">4.3</div>
+      <div class="stars" aria-label="4.3/5"><i style="--f:86%"></i></div>
+      <div class="rvsrc" data-k="rvCount"></div>
+      <div class="bars">
+        <div><span>5</span><b><i style="width:61.5%"></i></b><em>16</em></div>
+        <div><span>4</span><b><i style="width:26.9%"></i></b><em>7</em></div>
+        <div><span>3</span><b><i style="width:0%"></i></b><em>0</em></div>
+        <div><span>2</span><b><i style="width:3.8%"></i></b><em>1</em></div>
+        <div><span>1</span><b><i style="width:7.7%"></i></b><em>2</em></div>
+      </div>
+      <div class="rvsrc" style="margin-top:10px"><b>84%</b> <span data-k="rvFb"></span></div>
+      <a class="btn w full" style="margin-top:14px" href="https://www.google.com/maps/place/Resala+Language+Private+School/data=!4m7!3m6!1s0x145978bcf7105ab5:0xb66527265ea2353!8m2!3d29.307545!4d30.8816858!16s%2Fg%2F11c76lzhgv" target="_blank" rel="noopener" data-k="rvAll"></a>
+    </div>
+    <div class="rvcards" id="rvL"></div>
+  </div>
 </div></section>
 
 <section class="band peach" id="apply"><div class="in two">
@@ -234,7 +271,7 @@ h2{color:var(--mt)}
 
 <script>{
 const T={
-ar:{name:"مدارس الرسالة الخاصة",nAbout:"عن المدرسة",nStages:"المراحل",nLife:"حياتنا",nApply:"التقديم",nContact:"تواصل معنا",
+ar:{rvT:"ماذا يقولون عن الرسالة",rvP:"تقييمات حقيقية كتبها الناس على جوجل وفيسبوك، كما هي.",rvCount:"من ٢٦ تقييمًا على جوجل",rvFb:"يوصون بالمدرسة على فيسبوك (٤٤ تقييمًا)",rvAll:"اقرأ كل التقييمات على جوجل",name:"مدارس الرسالة الخاصة",nAbout:"عن المدرسة",nStages:"المراحل",nLife:"حياتنا",nApply:"التقديم",nContact:"تواصل معنا",
 pill:"لغات · عربي · كفور النيل، الفيوم",h1:"هنا يكبر أولادنا واثقين ومبتسمين",hp:"من رياض الأطفال حتى الثانوية، تعليم من الدرجة الأولى ومجتمع مدرسي يعرف كل طالب باسمه.",bApply:"قدّم لابنك الآن",bVisit:"احجز زيارة",
 s1:"من رياض الأطفال حتى الثانوية",s2n:"+٥٤ ألف",s2:"عائلة تتابعنا",s3:"من أولياء الأمور يوصون بنا",s4n:"٢٠٣٠",s4:"على خطى رؤية مصر",
 aT:"تعليم بقلب",a1:"نؤمن بأن لكل طالب الحق في تعليم من الدرجة الأولى، ونبني ثقافة من العدالة والجودة والتميز.",a2:"نطوّر مناهج وأساليب تدريس تحقق تعلّمًا حقيقيًا لكل طالب، ونستثمر في معلمينا، ونربي طلابًا واعين ومسؤولين ومحبين لمجتمعهم.",
@@ -247,7 +284,7 @@ q:"«اسلوب تنظيم المدرسه في الحفلات»",qc:"أحمد إ
 apT:"انضم لعائلة الرسالة",apP:"اترك بياناتك وسيتواصل معك فريق القبول قريبًا.",fP:"اسم ولي الأمر",fPh:"رقم الموبايل",fC:"اسم الطفل",fS:"المرحلة",fB:"إرسال الطلب",ok:"تم استلام طلبك (نسخة تجريبية). شكرًا لك، ",
 cT:"تعالَ زورنا",cA:"العنوان",addr:"كفور النيل، الفيوم أول، محافظة الفيوم (8V5J+2M7)",dir:"احصل على الاتجاهات",cPh:"التليفون",cF:"فيسبوك",
 foot:"© ٢٠٢٦ مدارس الرسالة الخاصة",demo:"نموذج تجريبي من إعداد أكاديمية Tech Seeds",sw:"English"},
-en:{name:"Al-Resala Private Schools",nAbout:"About",nStages:"Stages",nLife:"School life",nApply:"Apply",nContact:"Contact",
+en:{rvT:"What people say about Al-Resala",rvP:"Real reviews posted on Google and Facebook, exactly as written.",rvCount:"from 26 Google reviews",rvFb:"recommend the school on Facebook (44 reviews)",rvAll:"Read all reviews on Google",name:"Al-Resala Private Schools",nAbout:"About",nStages:"Stages",nLife:"School life",nApply:"Apply",nContact:"Contact",
 pill:"Language · Arabic · Kofour an Nil, Faiyum",h1:"Where our children grow up confident and smiling",hp:"From kindergarten to secondary: first-class learning and a school community that knows every student by name.",bApply:"Apply now",bVisit:"Book a visit",
 s1:"Kindergarten to secondary",s2n:"54K+",s2:"families follow us",s3:"of parents recommend us",s4n:"2030",s4:"on Egypt's vision",
 aT:"Education with heart",a1:"We believe every student deserves a first-class education, and we build a culture of equity, quality and excellence.",a2:"We develop teaching that leads to real learning for every student, invest in our teachers, and raise knowledgeable, responsible and caring young people.",
@@ -266,6 +303,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const G=[["p_crowd","w t"],["p_butter",""],["p_circle",""],["p_flags","w"],["p_class","w"],["p_read",""],["p_camo",""],["p_chair","t"],["p_pharaoh","w"],["p_clown","t"],["p_scout",""],["p_flagc",""],["p_carpet","w"],["p_team","w"],["p_slide",""],["p_dance",""]];
 const IM={p_crowd:"img/p_crowd.jpg",p_butter:"img/p_butter.jpg",p_circle:"img/p_circle.jpg",p_class:"img/p_class.jpg",p_read:"img/p_read.jpg",p_scout:"img/p_scout.jpg",p_carpet:"img/p_carpet.jpg",p_slide:"img/p_slide.jpg",p_chair:"img/p_chair.jpg",p_clown:"img/p_clown.jpg",p_dance:"img/p_dance.jpg",p_flags:"img/p_flags.jpg",p_camo:"img/p_camo.jpg",p_flagc:"img/p_flagc.jpg",p_pharaoh:"img/p_pharaoh.jpg",p_team:"img/p_team.jpg"};
 const SI=["img/s_kg.jpg","img/s_pri.jpg","img/s_hall.jpg","img/p_pharaoh.jpg"];
+const RV=[["The creme de la creme","Shaimaa A.","Google",5,"#780000"],["صرح علمى","Mib A.","Google",5,"#ee6a25"],["من افضل المدارس","Medo D.","Google",5,"#1aa0d8"],["اسلوب تنظيم المدرسه في الحفلات","Ahmed I.","Facebook",5,"#c9a227"],["Good school","Hassan S.","Google",4,"#5aa469"],["مدرسة خاصة للغات","Ahmed H.","Google",5,"#780000"]];
 const C=["var(--m)","var(--o)","var(--b)","#c9a227"];
 function render(){
   const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
@@ -273,6 +311,7 @@ function render(){
   $("lang").textContent=t.sw;
   $("stagesL").innerHTML=t.st.map((s,i)=>`<div class="stage" style="--c:${C[i]}"><img class="si" src="${SI[i]}" alt="" loading="lazy"><div class="n">${i+1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
   $("gal").innerHTML=G.map((g,i)=>`<figure class="${g[1]}"><img src="${IM[g[0]]}" alt="" loading="lazy"><figcaption>${esc(t.g[i])}</figcaption></figure>`).join("");
+  $("rvL").innerHTML=RV.map(r=>`<figure class="rv" style="margin:0"><div class="st">${"★".repeat(r[3])}</div><q dir="auto">${esc(r[0])}</q><div class="who"><div class="av" style="background:${r[4]}">${esc(r[1][0])}</div><div><b dir="auto">${esc(r[1])}</b><small>${esc(r[2])}</small></div></div></figure>`).join("");
   $("visionL").innerHTML=t.vi.map(v=>`<li>${esc(v)}</li>`).join("");
   const cur=$("stage").value;$("stage").innerHTML=t.st.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join("");if(cur)$("stage").value=cur;
   $("ok").hidden=true;
